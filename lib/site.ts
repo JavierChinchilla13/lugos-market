@@ -20,8 +20,8 @@ export const site = {
     country: "CR",
     directions: "100 m sur de la Municipalidad de San Rafael",
   },
-  /** Coordenadas exactas: salen del pin de Google Maps que dará el desarrollador. */
-  coordinates: null as { lat: number; lng: number } | null,
+  /** Coordenadas dadas por el desarrollador (9.868466, -83.903870). */
+  coordinates: { lat: 9.868466, lng: -83.90387 } as { lat: number; lng: number } | null,
   /** Horario: pendiente de la familia. */
   hours: null as string | null,
   social: {
