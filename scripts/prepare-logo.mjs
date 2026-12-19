@@ -1,0 +1,29 @@
+// Quita el fondo blanco del logo (color a transparencia) y recorta el teléfono inferior.
+import sharp from "sharp";
+
+const src = "assets-source/logo-original.png";
+const CROP_BOTTOM = 560; // altura útil: sin la línea de teléfono del original
+const { data, info } = await sharp(src)
+  .extract({ left: 0, top: 0, width: 760, height: CROP_BOTTOM })
+  .ensureAlpha()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+
+for (let i = 0; i < data.length; i += 4) {
+  const r = data[i], g = data[i + 1], b = data[i + 2];
+  // alpha = cuánto se aleja del blanco; color recuperado quitando la mezcla con blanco
+  const a = Math.max(255 - r, 255 - g, 255 - b) / 255;
+  if (a < 0.03) { data[i + 3] = 0; continue; }
+  data[i] = Math.round(Math.min(255, Math.max(0, (r - 255 * (1 - a)) / a)));
+  data[i + 1] = Math.round(Math.min(255, Math.max(0, (g - 255 * (1 - a)) / a)));
+  data[i + 2] = Math.round(Math.min(255, Math.max(0, (b - 255 * (1 - a)) / a)));
+  data[i + 3] = Math.round(a * 255);
+}
+
+const base = sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).trim();
+await base.clone().png({ compressionLevel: 9 }).toFile("public/img/logo.png");
+await base.clone().webp({ quality: 90, alphaQuality: 100 }).toFile("public/img/logo.webp");
+// Misma versión sobre fondo oscuro para comprobar el resultado a ojo
+await base.clone().flatten({ background: "#14140f" }).png().toFile("assets-source/_preview-logo-oscuro.png");
+await base.clone().flatten({ background: "#ffffff" }).png().toFile("assets-source/_preview-logo-claro.png");
+console.log("logo listo", (await sharp("public/img/logo.png").metadata()).width, (await sharp("public/img/logo.png").metadata()).height);
