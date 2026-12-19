@@ -27,3 +27,19 @@ await base.clone().webp({ quality: 90, alphaQuality: 100 }).toFile("public/img/l
 await base.clone().flatten({ background: "#14140f" }).png().toFile("assets-source/_preview-logo-oscuro.png");
 await base.clone().flatten({ background: "#ffffff" }).png().toFile("assets-source/_preview-logo-claro.png");
 console.log("logo listo", (await sharp("public/img/logo.png").metadata()).width, (await sharp("public/img/logo.png").metadata()).height);
+
+// Variante para tema oscuro: aclara los tonos oliva y gris; el ámbar y el rojo casi no cambian.
+const dark = Buffer.from(data);
+for (let i = 0; i < dark.length; i += 4) {
+  if (dark[i + 3] === 0) continue;
+  const r = dark[i], g = dark[i + 1], b = dark[i + 2];
+  const warm = Math.min(1, Math.max(0, ((r - g) / 255) * 2.2));
+  const k = 0.62 * (1 - warm) + 0.38 * Math.max(0, (warm - 0.6) / 0.4);
+  dark[i] = Math.round(r + (255 - r) * k);
+  dark[i + 1] = Math.round(g + (255 - g) * k);
+  dark[i + 2] = Math.round(b + (255 - b) * k * 0.7);
+}
+const darkImg = sharp(dark, { raw: { width: info.width, height: info.height, channels: 4 } }).trim();
+await darkImg.clone().png({ compressionLevel: 9 }).toFile("public/img/logo-dark.png");
+await darkImg.clone().webp({ quality: 90, alphaQuality: 100 }).toFile("public/img/logo-dark.webp");
+await darkImg.clone().flatten({ background: "#14130c" }).png().toFile("assets-source/_preview-logo-dark-variant.png");
