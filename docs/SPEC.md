@@ -16,8 +16,9 @@ Formulario, analítica, backend, base de datos, tienda en línea. Si algún día
 - Next.js App Router + TypeScript, exportación estática (`out/`), CSS con variables (tokens) y CSS Modules, sin Tailwind.
 - Mapa: OpenStreetMap iframe (sin clave ni facturación). `frame-src` de la CSP solo admite ese dominio.
 - Hosting: Cloudflare Pages (gratis, uso comercial permitido). Cabeceras en `public/_headers`.
-- Tema claro/oscuro: `prefers-color-scheme` + interruptor recordado, script en `<head>` para evitar parpadeo (etapa 2).
-- Paleta sacada del logo (oliva, ámbar, rojo) con contraste AA en ambos temas (etapa 2).
+- Tema claro/oscuro: solo según la preferencia del dispositivo (`prefers-color-scheme`), sin interruptor ni script: no hay parpadeo.
+- Navegación: pestañas arriba en pantallas grandes; menú lateral con hamburguesa en celular; cada opción lleva a su sección (Inicio, Qué vendemos, Ubicación, Contacto).
+- Identidad: verde profundo, rojo y amarillo de los carteles de la familia, con el logo en un óvalo; tipografía Bricolage Grotesque (títulos) e Instrument Sans (texto).
 - Movimiento mínimo; respeta `prefers-reduced-motion`.
 - Sitio cerrado a buscadores (`noindex` y `robots.txt` con `Disallow`) hasta publicar.
 

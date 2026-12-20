@@ -30,3 +30,9 @@ export const CloseIcon = () => (
 export const ClockIcon = () => (
   <svg {...base}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
 );
+export const ArrowIcon = () => (
+  <svg {...base} width={18} height={18}><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
+);
+export const MenuIcon = () => (
+  <svg {...base}><path d="M4 7.5h16M4 12h16M4 16.5h10" /></svg>
+);

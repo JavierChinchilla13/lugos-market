@@ -3,9 +3,11 @@ import s from "./sections.module.css";
 
 export default function Footer() {
   return (
-    <footer className={`${s.wrap} ${s.footer}`}>
-      <span>{site.name} · {site.address.full}</span>
-      <span>{site.slogan}.</span>
+    <footer className={s.footer}>
+      <div className={`${s.wrap} ${s.footerIn}`}>
+        <strong>{site.name}</strong>
+        <span>{site.address.full}. {site.slogan}.</span>
+      </div>
     </footer>
   );
 }

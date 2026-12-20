@@ -1,41 +1,43 @@
 /* Tokens de diseño. Paleta sacada del logo: oliva (letras), ámbar y rojo (flechas y «Market»).
    Contrastes AA verificados: texto/fondo ≥ 15:1, texto suave ≥ 6.8:1, oliva ≥ 7.5:1, rojo ≥ 5.8:1 (claro);
    en oscuro todos ≥ 7:1. El ámbar es decorativo o fondo de botón con texto oscuro (7.7:1). */
+/* Tokens. Identidad tomada del logo y de los carteles de la familia: verde profundo, rojo, amarillo y ámbar.
+   Contrastes AA verificados: blanco sobre verde #2f5a48 ≥ 7:1, blanco sobre rojo #a8272a ≥ 7:1,
+   texto oscuro sobre amarillo ≥ 11:1, texto/fondo ≥ 15:1 en ambos temas. */
 :root {
-  --bg: #fbf9f3;
-  --surface: #f1ecdd;
-  --text: #211f12;
-  --muted: #5b5842;
-  --line: #ddd5bd;
-  --brand: #59521e;      /* oliva: títulos y enlaces */
-  --accent: #b5301a;     /* rojo: acentos de texto y foco */
-  --amber: #e5a51e;      /* ámbar: fondo de botón principal y detalles */
-  --on-amber: #211f12;
-  --shadow: 0 1px 2px rgb(33 31 18 / 0.06), 0 8px 24px -8px rgb(33 31 18 / 0.14);
+  --bg: #f4f5f0;
+  --surface: #ffffff;
+  --text: #17201b;
+  --muted: #53605a;
+  --line: #d6dbd0;
+  --brand: #2f5a48;       /* verde: títulos y enlaces sobre el fondo */
+  --accent: #a8272a;      /* rojo: foco y detalles de texto */
+  --green: #2f5a48;       /* bloque de color de la portada */
+  --green-deep: #234638;
+  --red: #a8272a;
+  --yellow: #f2cf1d;
+  --amber: #f2cf1d;       /* botón principal */
+  --on-amber: #17201b;
+  --on-color: #f7f8f3;    /* texto sobre verde o rojo */
+  --shadow: 0 1px 2px rgb(23 32 27 / 0.06), 0 14px 30px -12px rgb(23 32 27 / 0.22);
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-body: var(--font-instrument), system-ui, sans-serif;
 
   --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
   --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
-  --radius: 14px;
+  --radius: 20px;
   --tap: 44px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
   color-scheme: light;
 }
 
-/* Oscuro: el atributo data-theme lo pone el script del <head>; la media query cubre el caso sin JS. */
-:root[data-theme="dark"] {
-  --bg: #14130c; --surface: #1f1e14; --text: #f3efe0; --muted: #b8b399; --line: #35331f;
-  --brand: #cfc77a; --accent: #ff7a60; --amber: #f0b73a; --on-amber: #211f12;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
+/* Oscuro: solo según la preferencia del dispositivo (sin interruptor). */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #14130c; --surface: #1f1e14; --text: #f3efe0; --muted: #b8b399; --line: #35331f;
-    --brand: #cfc77a; --accent: #ff7a60; --amber: #f0b73a; --on-amber: #211f12;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  :root {
+    --bg: #0e1310; --surface: #19211c; --text: #eef1ea; --muted: #a9b3ab; --line: #2a352e;
+    --brand: #9fd1b8; --accent: #ff8a78; --green: #1f4234; --green-deep: #173026; --red: #8f2024;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 30px -12px rgb(0 0 0 / 0.7);
     color-scheme: dark;
   }
 }
@@ -48,21 +50,12 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; margin: 0; color: var(--brand); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; margin: 0; color: var(--brand); }
 p { text-wrap: pretty; max-width: 65ch; margin: 0; }
 a { color: var(--brand); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-::selection { background: var(--amber); color: var(--on-amber); }
+::selection { background: var(--yellow); color: var(--on-amber); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .num { font-variant-numeric: tabular-nums; }
-
-/* Logo: dos versiones; se muestra la que corresponde al tema efectivo. */
-.logo-dark { display: none; }
-:root[data-theme="dark"] .logo-light { display: none; }
-:root[data-theme="dark"] .logo-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .logo-light { display: none; }
-  :root:not([data-theme]) .logo-dark { display: block; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
