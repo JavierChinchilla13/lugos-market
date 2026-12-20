@@ -8,14 +8,14 @@ const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instr
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url ? `${site.url}/` : "http://localhost:3000"),
-  title: `${site.name} · Cartago`,
+  title: site.name,
   description: site.metaDescription,
   alternates: { canonical: site.url ? `${site.url}/` : "/" },
   openGraph: {
     type: "website",
     locale: "es_CR",
     siteName: site.name,
-    title: `${site.name} · Cartago`,
+    title: site.name,
     description: site.metaDescription,
     images: [{ url: site.url ? `${site.url}/og.png` : "/og.png", width: 1200, height: 630, alt: `Logo de ${site.name}` }],
   },

@@ -5,7 +5,7 @@
 export const PLACEHOLDER = "[PLACEHOLDER]";
 
 export const site = {
-  name: "Minisúper Lugo's Market",
+  name: "Lugo's Market",
   shortName: "Lugo's Market",
   slogan: "Piensa en ti",
   locale: "es-CR",
