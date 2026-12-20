@@ -1,5 +1,4 @@
 .sheet {
-  overscroll-behavior: contain;
   margin: auto auto 0; width: min(100%, 32rem); max-width: 100%; padding: 0; border: 0;
   background: var(--bg); color: var(--text);
   border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px -12px rgb(0 0 0 / 0.35);
@@ -28,7 +27,7 @@
 }
 .list a svg { color: var(--accent); flex: none; }
 .list a:active { transform: scale(0.98); }
-@media (hover: hover) { .list a:hover { border-color: var(--text); } }
+@media (hover: hover) { .list a:hover { border-color: var(--brand); } }
 @media (min-width: 640px) {
   .sheet { margin: auto; border-radius: 22px; }
   .sheet[open] { @starting-style { transform: translateY(16px); opacity: 0; } }

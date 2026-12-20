@@ -8,7 +8,7 @@ export default function SiteHeader() {
       <a className={s.skip} href="#contenido">Saltar al contenido</a>
       <header className={s.header}>
         <div className={`${s.wrap} ${s.bar}`}>
-          <a className={s.brandName} translate="no" href="#inicio" style={{ color: "inherit", textDecoration: "none" }}>{site.shortName}</a>
+          <a className={s.brandName} href="#inicio" style={{ color: "inherit", textDecoration: "none" }}>{site.shortName}</a>
           <Nav />
         </div>
       </header>

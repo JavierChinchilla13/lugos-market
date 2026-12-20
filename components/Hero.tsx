@@ -25,6 +25,11 @@ export default function Hero() {
           </div>
         </div>
       </section>
+      <svg className={s.wave} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0,40 C240,110 480,0 760,30 C1040,60 1240,10 1440,50 L1440,120 L0,120Z" fill="var(--yellow)" />
+        <path d="M0,62 C260,120 500,28 780,56 C1060,84 1260,38 1440,72 L1440,120 L0,120Z" fill="var(--red)" />
+        <path d="M0,86 C280,120 520,62 800,84 C1080,106 1280,68 1440,94 L1440,120 L0,120Z" fill="var(--bg)" stroke="var(--bg)" strokeWidth="2" />
+      </svg>
     </div>
   );
 }
