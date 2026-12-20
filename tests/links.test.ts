@@ -33,7 +33,7 @@ describe("enlaces de contacto", () => {
   it("teléfono, WhatsApp y correo", () => {
     expect(telUrl).toBe("tel:+50683940949");
     expect(whatsappUrl).toBe("https://wa.me/50683940949");
-    expect(mailUrl).toBe("mailto:lugov9271@gmail.com");
+    expect(mailUrl).toBe("mailto:lugosmarket@gmail.com");
   });
 });
 

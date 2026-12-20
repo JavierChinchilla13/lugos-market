@@ -7,11 +7,11 @@ export default function Products() {
     <section id="productos" className={`${s.wrap} ${s.section} ${s.anchor}`} aria-labelledby="productos-titulo">
       <h2 id="productos-titulo">Lo que encuentras</h2>
       <p className={s.intro}>{site.description}</p>
-      <ul className={s.ribbons}>
-        <li className={`${s.rRed} ${s.reveal}`}>Refrescos</li>
-        <li className={`${s.rYellow} ${s.reveal}`}>Helados</li>
-        <li className={`${s.rGreen} ${s.reveal}`}>
-          Abarrotes y más
+      <ul className={s.words}>
+        <li className={`${s.cRed} ${s.reveal}`}><span>Refrescos</span></li>
+        <li className={`${s.cYellow} ${s.reveal}`}><span>Helados</span></li>
+        <li className={`${s.cGreen} ${s.reveal}`}>
+          <span>Abarrotes y más</span>
           <small>{PLACEHOLDER} Lista de productos y promociones por confirmar con la familia.</small>
         </li>
       </ul>

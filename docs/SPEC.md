@@ -18,7 +18,7 @@ Formulario, analítica, backend, base de datos, tienda en línea. Si algún día
 - Hosting: Cloudflare Pages (gratis, uso comercial permitido). Cabeceras en `public/_headers`.
 - Tema claro/oscuro: solo según la preferencia del dispositivo (`prefers-color-scheme`), sin interruptor ni script: no hay parpadeo.
 - Navegación: pestañas arriba en pantallas grandes; menú lateral con hamburguesa en celular; cada opción lleva a su sección (Inicio, Qué vendemos, Ubicación, Contacto).
-- Identidad: verde profundo, rojo y amarillo de los carteles de la familia, con el logo en un óvalo; tipografía Bricolage Grotesque (títulos) e Instrument Sans (texto).
+- Identidad: base blanca o negra según el dispositivo; el amarillo, rojo y verde del logo y los carteles solo como acento (botones, subrayados, óvalo del logo); tipografía Bricolage Grotesque (títulos) e Instrument Sans (texto).
 - Movimiento mínimo; respeta `prefers-reduced-motion`.
 - Sitio cerrado a buscadores (`noindex` y `robots.txt` con `Disallow`) hasta publicar.
 

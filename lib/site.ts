@@ -12,7 +12,7 @@ export const site = {
   /** URL pública; se fija cuando haya dominio. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? null) as string | null,
   phone: { display: "8394-0949", e164: "+50683940949", whatsapp: true },
-  email: "lugov9271@gmail.com",
+  email: "lugosmarket@gmail.com",
   address: {
     full: "San Rafael, Oreamuno, Cartago",
     locality: "San Rafael",
