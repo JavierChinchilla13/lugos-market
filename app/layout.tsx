@@ -8,9 +8,21 @@ const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axe
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url ?? "http://localhost:3000"),
   title: `${site.name} · Cartago`,
   description: site.metaDescription,
-  robots: { index: false, follow: false }, // se abre al indexado cuando se publique
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_CR",
+    siteName: site.name,
+    title: `${site.name} · Cartago`,
+    description: site.metaDescription,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `Logo de ${site.name}` }],
+  },
+  twitter: { card: "summary_large_image" },
+  // Cerrado a buscadores hasta que `site.indexable` sea true (al publicar).
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

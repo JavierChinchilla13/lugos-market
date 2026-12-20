@@ -1,3 +1,0 @@
-# Cerrado hasta publicar; se abre en la etapa de SEO.
-User-agent: *
-Disallow: /

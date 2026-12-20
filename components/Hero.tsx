@@ -8,7 +8,7 @@ export default function Hero() {
     <section className={`${s.wrap} ${s.hero}`} aria-labelledby="titulo">
       <h1 id="titulo" className={s.heroLogo}>
         <Image className="logo-light" src="/img/logo.png" alt={site.name} width={754} height={506} priority />
-        <Image className="logo-dark" src="/img/logo-dark.png" alt="" width={754} height={506} priority />
+        <Image className="logo-dark" src="/img/logo-dark.png" alt={site.name} width={754} height={506} priority />
       </h1>
       <div className={s.heroText}>
         <p className={s.lead}>Refrescos, helados, abarrotes y más, a un paso de tu casa.</p>

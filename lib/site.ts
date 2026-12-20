@@ -10,7 +10,7 @@ export const site = {
   slogan: "Piensa en ti",
   locale: "es-CR",
   /** URL pública; se fija cuando haya dominio. */
-  url: null as string | null,
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? null) as string | null,
   phone: { display: "8394-0949", e164: "+50683940949", whatsapp: true },
   email: "lugov9271@gmail.com",
   address: {
