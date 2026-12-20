@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className={s.footer}>
       <div className={`${s.wrap} ${s.footerIn}`}>
-        <strong>{site.name}</strong>
+        <strong translate="no">{site.name}</strong>
         <span>{site.address.full}. {site.slogan}.</span>
       </div>
     </footer>

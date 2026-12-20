@@ -20,6 +20,7 @@
 .burger:active { transform: scale(0.92); }
 
 .drawer {
+  overscroll-behavior: contain;
   margin: 0 0 0 auto; padding: 0; border: 0; height: 100dvh; max-height: 100dvh; width: min(86vw, 22rem);
   background: var(--green-deep); color: var(--on-color); border-radius: 28px 0 0 28px; overflow: auto;
   transition: transform 380ms var(--ease-out);
