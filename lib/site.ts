@@ -10,7 +10,7 @@ export const site = {
   slogan: "Piensa en ti",
   locale: "es-CR",
   /** URL pública; se fija cuando haya dominio. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? null) as string | null,
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lugos-market.netlify.app") as string | null,
   phone: { display: "8394-0949", e164: "+50683940949", whatsapp: true },
   email: "lugosmarket@gmail.com",
   address: {
@@ -37,7 +37,7 @@ export const site = {
   /** Borrador del texto visible: lo debe revisar la familia. */
   description: `${PLACEHOLDER} Borrador para revisar con la familia: Lugo's Market es el minisúper del barrio en San Rafael de Oreamuno. Aquí encuentras refrescos, helados, abarrotes y más para el día a día.`,
   /** Si es true se abre a buscadores (robots y sitemap). Mantener en false hasta publicar. */
-  indexable: false,
+  indexable: true,
   categories: ["Refrescos", "Helados", "Abarrotes"],
 } as const;
 

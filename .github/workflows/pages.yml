@@ -30,7 +30,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /lugos-market
-          NEXT_PUBLIC_SITE_URL: https://javierchinchilla13.github.io/lugos-market
+          NEXT_PUBLIC_SITE_URL: https://lugos-market.netlify.app
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
