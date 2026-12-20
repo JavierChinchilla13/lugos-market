@@ -34,9 +34,8 @@ export const site = {
   /** Texto corto para buscadores y redes (solo datos confirmados). */
   metaDescription:
     "Minisúper en San Rafael de Oreamuno, Cartago. Refrescos, helados, abarrotes y más. Llama o escribe al 8394-0949.",
-  /** Borrador del texto visible: lo debe revisar la familia. */
-  description: `${PLACEHOLDER} Borrador para revisar con la familia: Lugo's Market es el minisúper del barrio en San Rafael de Oreamuno. Aquí encuentras refrescos, helados, abarrotes y más para el día a día.`,
-  /** Si es true se abre a buscadores (robots y sitemap). Mantener en false hasta publicar. */
+  description: "Lugo's Market es tu minisúper en San Rafael de Oreamuno. Aquí encuentras refrescos, helados, abarrotes y otros productos para el día a día, cerca de tu casa.",
+  /** Si es true se abre a buscadores (robots y sitemap). Ya publicado. */
   indexable: true,
   categories: ["Refrescos", "Helados", "Abarrotes"],
 } as const;

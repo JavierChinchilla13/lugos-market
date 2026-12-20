@@ -1,4 +1,4 @@
-import { PLACEHOLDER, mailUrl, site, telUrl, whatsappUrl } from "@/lib/site";
+import { mailUrl, site, telUrl, whatsappUrl } from "@/lib/site";
 import { ChatIcon, ClockIcon, FacebookIcon, MailIcon, PhoneIcon } from "./Icons";
 import s from "./sections.module.css";
 
@@ -26,7 +26,7 @@ export default function Contact() {
               </div>
               <div>
                 <dt>Horario</dt>
-                <dd className={s.hours}><ClockIcon /> {site.hours ?? `${PLACEHOLDER} Horario por confirmar`}</dd>
+                <dd className={s.hours}><ClockIcon /> {site.hours ?? "Horario por definir"}</dd>
               </div>
               <div>
                 <dt>Correo</dt>
@@ -40,7 +40,6 @@ export default function Contact() {
                   Facebook <span className={s.ico}><FacebookIcon /></span>
                 </a>
               )}
-              <p className={s.soft}>{PLACEHOLDER} Otras redes (Instagram, TikTok…) por confirmar.</p>
             </div>
           </div>
         </div>

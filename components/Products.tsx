@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { asset } from "@/lib/asset";
-import { PLACEHOLDER, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import s from "./sections.module.css";
 
 export default function Products() {
@@ -13,7 +13,6 @@ export default function Products() {
         <li className={`${s.rYellow} ${s.reveal}`}>Helados</li>
         <li className={`${s.rGreen} ${s.reveal}`}>
           Abarrotes y más
-          <small>{PLACEHOLDER} Lista de productos y promociones por confirmar con la familia.</small>
         </li>
       </ul>
       <div className={s.banners}>
