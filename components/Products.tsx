@@ -17,10 +17,10 @@ export default function Products() {
       </ul>
       <div className={s.banners}>
         <figure className={`${s.shot} ${s.reveal}`}>
-          <Image src={asset("/img/banner-abarrotes.webp")} alt="Cartel de Lugo's Market: abarrotes y más, con aceite, arroz, pastas, avena, frijoles, enlatados y harina en una canasta" width={1174} height={719} />
+          <Image src={asset("/img/banner-abarrotes.webp")} alt="Cartel de Lugo's Market: abarrotes y más, con aceite, arroz, pastas, avena, frijoles, enlatados y harina en una canasta" width={800} height={490} />
         </figure>
         <figure className={`${s.shot} ${s.reveal}`}>
-          <Image src={asset("/img/banner-refrescos-helados.webp")} alt="Cartel de Lugo's Market: refrescos de varios sabores y helados, con el teléfono 8394-0949" width={879} height={718} />
+          <Image src={asset("/img/banner-refrescos-helados.webp")} alt="Cartel de Lugo's Market: refrescos de varios sabores y helados, con el teléfono 8394-0949" width={640} height={523} />
         </figure>
       </div>
     </section>

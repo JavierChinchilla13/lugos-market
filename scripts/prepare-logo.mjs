@@ -21,12 +21,12 @@ for (let i = 0; i < data.length; i += 4) {
 }
 
 const base = sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).trim();
-await base.clone().png({ compressionLevel: 9 }).toFile("public/img/logo.png");
-await base.clone().webp({ quality: 90, alphaQuality: 100 }).toFile("public/img/logo.webp");
+await base.clone().png({ compressionLevel: 9 }).toFile("assets-source/logo-transparente.png");
+await base.clone().webp({ quality: 90, alphaQuality: 100 }).toFile("assets-source/logo-transparente.webp");
 // Misma versión sobre fondo oscuro para comprobar el resultado a ojo
 await base.clone().flatten({ background: "#14140f" }).png().toFile("assets-source/_preview-logo-oscuro.png");
 await base.clone().flatten({ background: "#ffffff" }).png().toFile("assets-source/_preview-logo-claro.png");
-console.log("logo listo", (await sharp("public/img/logo.png").metadata()).width, (await sharp("public/img/logo.png").metadata()).height);
+console.log("logo listo", (await sharp("assets-source/logo-transparente.png").metadata()).width, (await sharp("assets-source/logo-transparente.png").metadata()).height);
 
 // Variante para tema oscuro: aclara los tonos oliva y gris; el ámbar y el rojo casi no cambian.
 const dark = Buffer.from(data);

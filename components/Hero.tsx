@@ -10,7 +10,7 @@ export default function Hero() {
       <section className={`${s.wrap} ${s.hero}`} aria-labelledby="titulo">
         <h1 id="titulo" className={s.badgeWrap}>
           <span className={s.badge}>
-            <Image src={asset("/img/logo.png")} alt={site.name} width={754} height={506} priority />
+            <Image src={asset("/img/logo.webp")} alt={site.name} width={640} height={430} priority />
           </span>
         </h1>
         <div className={s.heroText}>

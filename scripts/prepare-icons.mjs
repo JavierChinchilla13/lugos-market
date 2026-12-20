@@ -2,7 +2,7 @@
 import sharp from "sharp";
 
 const BG = "#fbf9f3";
-const logo = "public/img/logo.png";
+const logo = "assets-source/logo-transparente.png";
 
 async function onCanvas(w, h, logoW, out) {
   const l = await sharp(logo).resize({ width: logoW }).toBuffer();
