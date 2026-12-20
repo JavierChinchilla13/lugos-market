@@ -1,6 +1,7 @@
 import { osmEmbedUrl } from "@/lib/maps";
 import { PLACEHOLDER, site } from "@/lib/site";
 import DirectionsSheet from "./DirectionsSheet";
+import MapFrame from "./MapFrame";
 import MapTap from "./MapTap";
 import { PinIcon, RouteIcon } from "./Icons";
 import s from "./sections.module.css";
@@ -24,13 +25,7 @@ export default function Location() {
       {c ? (
         <div className={`${s.mapShell} ${s.reveal}`}>
         <div className={s.mapBox}>
-          <iframe
-            title={`Mapa con la ubicación de ${site.name}`}
-            src={osmEmbedUrl(c)}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            tabIndex={-1}
-          />
+          <MapFrame title={`Mapa con la ubicación de ${site.name}`} src={osmEmbedUrl(c)} />
           <MapTap className={s.mapTap}>
             <span className={s.mapChip}><PinIcon /> Cómo llegar</span>
           </MapTap>
