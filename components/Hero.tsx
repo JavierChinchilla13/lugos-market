@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { site, telUrl, whatsappUrl } from "@/lib/site";
 import { ChatIcon, PhoneIcon } from "./Icons";
 import s from "./sections.module.css";
@@ -9,7 +10,7 @@ export default function Hero() {
       <section className={`${s.wrap} ${s.hero}`} aria-labelledby="titulo">
         <h1 id="titulo" className={s.badgeWrap}>
           <span className={s.badge}>
-            <Image src="/img/logo.png" alt={site.name} width={754} height={506} priority />
+            <Image src={asset("/img/logo.png")} alt={site.name} width={754} height={506} priority />
           </span>
         </h1>
         <div className={s.heroText}>

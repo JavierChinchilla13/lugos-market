@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { PLACEHOLDER, site } from "@/lib/site";
 import s from "./sections.module.css";
 
@@ -17,10 +18,10 @@ export default function Products() {
       </ul>
       <div className={s.banners}>
         <figure className={`${s.shot} ${s.reveal}`}>
-          <Image src="/img/banner-abarrotes.webp" alt="Cartel de Lugo's Market: abarrotes y más, con aceite, arroz, pastas, avena, frijoles, enlatados y harina en una canasta" width={1174} height={719} />
+          <Image src={asset("/img/banner-abarrotes.webp")} alt="Cartel de Lugo's Market: abarrotes y más, con aceite, arroz, pastas, avena, frijoles, enlatados y harina en una canasta" width={1174} height={719} />
         </figure>
         <figure className={`${s.shot} ${s.reveal}`}>
-          <Image src="/img/banner-refrescos-helados.webp" alt="Cartel de Lugo's Market: refrescos de varios sabores y helados, con el teléfono 8394-0949" width={879} height={718} />
+          <Image src={asset("/img/banner-refrescos-helados.webp")} alt="Cartel de Lugo's Market: refrescos de varios sabores y helados, con el teléfono 8394-0949" width={879} height={718} />
         </figure>
       </div>
     </section>

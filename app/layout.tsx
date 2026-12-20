@@ -7,17 +7,17 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url ?? "http://localhost:3000"),
+  metadataBase: new URL(site.url ? `${site.url}/` : "http://localhost:3000"),
   title: `${site.name} · Cartago`,
   description: site.metaDescription,
-  alternates: { canonical: "/" },
+  alternates: { canonical: site.url ? `${site.url}/` : "/" },
   openGraph: {
     type: "website",
     locale: "es_CR",
     siteName: site.name,
     title: `${site.name} · Cartago`,
     description: site.metaDescription,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `Logo de ${site.name}` }],
+    images: [{ url: site.url ? `${site.url}/og.png` : "/og.png", width: 1200, height: 630, alt: `Logo de ${site.name}` }],
   },
   twitter: { card: "summary_large_image" },
   // Cerrado a buscadores hasta que `site.indexable` sea true (al publicar).
