@@ -9,7 +9,7 @@ const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instr
 
 export const metadata: Metadata = {
   title: `${site.name} · Cartago`,
-  description: site.description,
+  description: site.metaDescription,
   robots: { index: false, follow: false }, // se abre al indexado cuando se publique
 };
 

@@ -1,0 +1,36 @@
+.sheet {
+  margin: auto auto 0; width: min(100%, 32rem); max-width: 100%; padding: 0; border: 0;
+  background: var(--bg); color: var(--text);
+  border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px -12px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+  transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+.sheet::backdrop { background: rgb(15 14 8 / 0.55); transition: opacity 220ms var(--ease-out); }
+.sheet[open] { @starting-style { transform: translateY(100%); } }
+.sheet[open]::backdrop { @starting-style { opacity: 0; } }
+.inner { padding: 0 var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); }
+.handle { display: grid; place-items: center; height: 28px; cursor: grab; touch-action: none; }
+.handle span { width: 40px; height: 4px; border-radius: 4px; background: var(--line); }
+.head { display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); margin-bottom: var(--space-4); }
+.head h2 { font-size: 1.5rem; }
+.head p { color: var(--muted); font-size: 0.95rem; margin-top: var(--space-1); }
+.close {
+  flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.list a {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: 0 var(--space-4);
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  color: var(--text); font-weight: 600; text-decoration: none;
+  transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+.list a svg { color: var(--accent); flex: none; }
+.list a:active { transform: scale(0.98); }
+@media (hover: hover) { .list a:hover { border-color: var(--brand); } }
+@media (min-width: 640px) {
+  .sheet { margin: auto; border-radius: 22px; }
+  .sheet[open] { @starting-style { transform: translateY(16px); opacity: 0; } }
+  .handle { display: none; }
+  .inner { padding-top: var(--space-6); }
+}

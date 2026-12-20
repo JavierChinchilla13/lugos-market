@@ -1,22 +1,26 @@
-import Image from "next/image";
-import ThemeToggle from "@/components/ThemeToggle";
-import { site, whatsappUrl } from "@/lib/site";
-import styles from "./page.module.css";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Location from "@/components/Location";
+import Products from "@/components/Products";
+import SiteHeader from "@/components/SiteHeader";
+import { localBusinessJsonLd } from "@/lib/jsonld";
 
 export default function Home() {
   return (
     <>
-      <header className={styles.bar}>
-        <span className={styles.barName}>{site.shortName}</span>
-        <ThemeToggle />
-      </header>
-      <main className={styles.main}>
-        <Image className="logo-light" src="/img/logo.png" alt={`Logo de ${site.name}`} width={754} height={506} priority />
-        <Image className="logo-dark" src="/img/logo-dark.png" alt={`Logo de ${site.name}`} width={754} height={506} priority />
-        <h1>{site.name}</h1>
-        <p>[PLACEHOLDER] Etapa 2: tokens, tema y tipografía. La portada y la descripción llegan en la etapa 3.</p>
-        <a className={styles.cta} href={whatsappUrl} rel="noopener noreferrer">Escribir por WhatsApp</a>
+      <SiteHeader />
+      <main id="contenido">
+        <Hero />
+        <Products />
+        <Location />
+        <Contact />
       </main>
+      <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()).replace(/</g, "\\u003c") }}
+      />
     </>
   );
 }
