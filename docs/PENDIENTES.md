@@ -3,7 +3,7 @@
 | Qué | Quién | Dónde se usa | Estado |
 |---|---|---|---|
 | Coordenadas del local (9.868466, -83.903870) | Desarrollador | Mapa y «Cómo llegar» (`coordinates`) | Recibidas; falta confirmar con el pin de Google Maps |
-| Horario | Familia | Contacto (`hours`) | Pendiente |
+| Horario | Familia | Contacto (`hours`) | Listo |
 | Texto de descripción revisado | Familia | Portada/descripción (`description`) | Borrador |
 | Otras redes (Instagram, TikTok…) | Familia | Redes (`social`) | Pendiente |
 | Fotos reales del local y de los estantes | Familia | Galería/portada | Pendiente |

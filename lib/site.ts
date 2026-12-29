@@ -24,7 +24,11 @@ export const site = {
   /** Coordenadas dadas por el desarrollador (9.868466, -83.903870). */
   coordinates: { lat: 9.868466, lng: -83.90387 } as { lat: number; lng: number } | null,
   /** Horario: pendiente de la familia. */
-  hours: null as string | null,
+  /** Horario de atención. `opens`/`closes` en formato 24 h (los usa Google). */
+  hours: [
+    { label: "Lunes a sábado", time: "7 a. m. a 7 p. m.", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "07:00", closes: "19:00" },
+    { label: "Domingos", time: "8 a. m. a 1 p. m.", days: ["Sunday"], opens: "08:00", closes: "13:00" },
+  ],
   social: {
     facebook: "https://www.facebook.com/share/1DBAXuZcaf/",
     instagram: null as string | null,

@@ -1,6 +1,6 @@
 import { site } from "./site";
 
-/** Datos estructurados GroceryStore. Solo incluye lo que sabemos (nada de horario ni valoraciones inventados). */
+/** Datos estructurados GroceryStore. Solo incluye lo que sabemos (nada de valoraciones inventadas). */
 export function localBusinessJsonLd() {
   const sameAs = Object.values(site.social).filter((v): v is string => typeof v === "string");
   return {
@@ -21,6 +21,12 @@ export function localBusinessJsonLd() {
     ...(site.coordinates
       ? { geo: { "@type": "GeoCoordinates", latitude: site.coordinates.lat, longitude: site.coordinates.lng } }
       : {}),
+    openingHoursSpecification: site.hours.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

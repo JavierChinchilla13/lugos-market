@@ -26,7 +26,14 @@ export default function Contact() {
               </div>
               <div>
                 <dt>Horario</dt>
-                <dd className={s.hours}><ClockIcon /> {site.hours ?? "Horario por definir"}</dd>
+                <dd className={s.hours}>
+                  <ClockIcon />
+                  <ul>
+                    {site.hours.map((h) => (
+                      <li key={h.label}>{h.label}: <span className="num">{h.time}</span></li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
               <div>
                 <dt>Correo</dt>

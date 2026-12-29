@@ -109,7 +109,9 @@
 .facts div { display: grid; gap: var(--space-1); }
 .facts dt { font-weight: 700; font-size: 0.9rem; opacity: 0.85; }
 .facts dd { margin: 0; }
-.hours { display: flex; gap: var(--space-2); align-items: center; }
+.hours { display: flex; gap: var(--space-2); align-items: flex-start; }
+.hours svg { flex: none; margin-top: 0.25em; }
+.hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
 .social { display: grid; gap: var(--space-3); justify-items: start; padding-top: var(--space-6); border-top: 1px solid rgb(247 248 243 / 0.3); }
 .social h3 { font-size: 1.5rem; color: var(--on-color); }
 .soft { opacity: 0.9; }

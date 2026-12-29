@@ -38,12 +38,15 @@ describe("enlaces de contacto", () => {
 });
 
 describe("datos estructurados", () => {
-  it("GroceryStore con teléfono, dirección y geo; sin horario inventado", () => {
+  it("GroceryStore con teléfono, dirección y geo; con el horario real", () => {
     const j = localBusinessJsonLd() as Record<string, unknown>;
     expect(j["@type"]).toBe("GroceryStore");
     expect(j.telephone).toBe("+50683940949");
     expect(j.geo).toMatchObject({ latitude: 9.868466, longitude: -83.90387 });
-    expect(j).not.toHaveProperty("openingHours");
+    expect(j.openingHoursSpecification).toMatchObject([
+      { opens: "07:00", closes: "19:00" },
+      { dayOfWeek: ["Sunday"], opens: "08:00", closes: "13:00" },
+    ]);
     expect(j).not.toHaveProperty("aggregateRating");
     expect(j.sameAs).toEqual([site.social.facebook]);
   });
