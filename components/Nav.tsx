@@ -8,6 +8,7 @@ import styles from "./Nav.module.css";
 const ITEMS = [
   { id: "inicio", label: "Inicio" },
   { id: "productos", label: "Qué vendemos" },
+  { id: "local", label: "El local" },
   { id: "ubicacion", label: "Ubicación" },
   { id: "contacto", label: "Contacto" },
 ] as const;

@@ -7,6 +7,7 @@
 2. Descripción y qué venden (refrescos, helados, abarrotes). Texto borrador; lo revisa la familia.
 3. Mapa (OpenStreetMap embebido) y «Cómo llegar» con hoja inferior: Waze, Google Maps, Apple Maps, con enlaces profundos a coordenadas exactas (salen del pin que dé el desarrollador).
 4. Redes: Facebook (resto cuando existan).
+4b. El local: fotos de la fachada y del interior, autorizadas por la familia.
 5. Contacto: Llamar (`tel:`), WhatsApp (`wa.me`), Escribir (`mailto:`), dirección con señas, horario cuando exista. Sin formulario.
 
 ## Fuera de alcance

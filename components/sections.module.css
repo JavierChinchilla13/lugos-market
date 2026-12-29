@@ -73,6 +73,21 @@
   .banners .shot:nth-child(2) { margin-top: var(--space-12); }
 }
 
+/* El local: la fachada a lo ancho; debajo, tres fotos verticales (carrusel nativo en celular). */
+.facade { margin-bottom: var(--space-4); }
+.facade img { height: auto; }
+.strip {
+  list-style: none; margin: 0 -1rem; padding: 0 1rem var(--space-4);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: var(--space-3);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain;
+}
+.strip li { scroll-snap-align: start; }
+.strip img { height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (min-width: 52rem) {
+  .facade { max-width: 52rem; margin-inline: auto; margin-bottom: var(--space-6); }
+  .strip { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); overflow: visible; }
+}
+
 /* Ubicación: el mapa va en una bandeja doble (marco + núcleo) con radios concéntricos. */
 .location { display: grid; gap: var(--space-8); }
 .place { display: grid; gap: var(--space-3); justify-items: start; }

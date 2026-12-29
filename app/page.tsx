@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Location from "@/components/Location";
 import Products from "@/components/Products";
 import SiteHeader from "@/components/SiteHeader";
+import Store from "@/components/Store";
 import { localBusinessJsonLd } from "@/lib/jsonld";
 
 export default function Home() {
@@ -13,6 +14,7 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <Products />
+        <Store />
         <Location />
         <Contact />
       </main>
