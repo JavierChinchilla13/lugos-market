@@ -14,17 +14,19 @@ export default function Store() {
     <section id="local" className={`${s.wrap} ${s.section} ${s.anchor}`} aria-labelledby="local-titulo">
       <h2 id="local-titulo">Conoce el local</h2>
       <p className={s.intro}>Así se ve por fuera y por dentro. {site.address.directions}.</p>
-      <figure className={`${s.shot} ${s.facade} ${s.reveal}`}>
-        <Image src={asset("/img/local-fachada.webp")} alt="Fachada de Lugo's Market en esquina, con la puerta abierta y carteles de abarrotes en las ventanas" width={917} height={675} />
-      </figure>
-      {/* En celular se desliza de lado; tabIndex permite recorrerlo con el teclado. */}
-      <ul className={s.strip} tabIndex={0} aria-label="Fotos de la entrada y del interior">
-        {INSIDE.map((p) => (
-          <li key={p.file} className={s.shot}>
-            <Image src={asset(`/img/${p.file}.webp`)} alt={p.alt} width={p.width} height={p.height} />
-          </li>
-        ))}
-      </ul>
+      <div className={`${s.gallery} ${s.reveal}`}>
+        <figure className={`${s.shot} ${s.facade}`}>
+          <Image src={asset("/img/local-fachada.webp")} alt="Fachada de Lugo's Market en esquina, con la puerta abierta y carteles de abarrotes en las ventanas" width={917} height={675} />
+        </figure>
+        {/* En celular se desliza de lado; tabIndex permite recorrerlo con el teclado. */}
+        <ul className={s.strip} tabIndex={0} aria-label="Fotos de la entrada y del interior">
+          {INSIDE.map((p) => (
+            <li key={p.file} className={s.shot}>
+              <Image src={asset(`/img/${p.file}.webp`)} alt={p.alt} width={p.width} height={p.height} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

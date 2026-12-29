@@ -64,7 +64,8 @@
 .rGreen { background: var(--green); color: var(--on-color); }
 .banners { display: grid; gap: var(--space-4); }
 .shot { margin: 0; padding: 6px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
-.shot img { width: 100%; border-radius: 20px; }
+.shot img { width: 100%; border-radius: 20px; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+@media (prefers-color-scheme: dark) { .shot img { outline-color: oklch(1 0 0 / 0.1); } }
 @media (min-width: 52rem) {
   .ribbons li:nth-child(1) { transform: rotate(-1.5deg); }
   .ribbons li:nth-child(2) { transform: rotate(1.2deg); margin-left: 8%; }
@@ -73,7 +74,7 @@
   .banners .shot:nth-child(2) { margin-top: var(--space-12); }
 }
 
-/* El local: la fachada a lo ancho; debajo, tres fotos verticales (carrusel nativo en celular). */
+/* El local: en celular la fachada y luego un carrusel nativo; en pantallas grandes, un mosaico de 4 fotos a lo ancho. */
 .facade { margin-bottom: var(--space-4); }
 .facade img { height: auto; }
 .strip {
@@ -81,11 +82,19 @@
   display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: var(--space-3);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain;
 }
+.strip:focus-visible { outline-offset: -3px; }
 .strip li { scroll-snap-align: start; }
 .strip img { height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 @media (min-width: 52rem) {
-  .facade { max-width: 52rem; margin-inline: auto; margin-bottom: var(--space-6); }
-  .strip { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); overflow: visible; }
+  /* 14 columnas: fachada (9) y entrada (5) quedan a la misma altura; abajo, dos mitades (7 y 7). */
+  .gallery { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: var(--space-4); }
+  .facade { grid-column: span 9; margin: 0; }
+  .facade img { height: 100%; object-fit: cover; }
+  .strip { display: contents; }
+  .strip li:first-child { grid-column: span 5; }
+  .strip li:first-child img { aspect-ratio: auto; height: 0; min-height: 100%; }
+  .strip li:not(:first-child) { grid-column: span 7; }
+  .strip li:not(:first-child) img { aspect-ratio: 4 / 3; height: auto; }
 }
 
 /* Ubicación: el mapa va en una bandeja doble (marco + núcleo) con radios concéntricos. */
